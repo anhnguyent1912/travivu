@@ -78,7 +78,7 @@
                                                 href="{{ route('destination') }}">Điểm đến</a></li>
                                         <li class="{{ Request::url() == route('contact') ? 'active' : '' }}"><a
                                                 href="{{ route('contact') }}">Liên Hệ</a></li>
-                                        <li class="#"><a href="{{route('blog')}}">blog</a>
+                                        <li class="{{ request()->routeIs('blog') ? 'active' : '' }}"><a href="{{ route('blog') }}">Cẩm nang</a>
                                         </li>
                                     </ul>
                                 </div>

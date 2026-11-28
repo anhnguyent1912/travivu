@@ -21,7 +21,7 @@ class Tour_detailController extends Controller
         $title = 'Chi tiết tour';
 
         $tourdetail = $this->tour->gettourdetail($id);
-        // dd($tourdetail);
+        abort_if($tourdetail === null, 404);
         return view(view: 'clients.tour-detail', data: compact('title', 'tourdetail'));
     }
 

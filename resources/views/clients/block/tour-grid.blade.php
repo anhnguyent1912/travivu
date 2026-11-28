@@ -14,16 +14,6 @@
                         <div class="destination-header">
                             <span class="location"><i class="fal fa-map-marker-alt"></i>
                                 {{ $tour->destination }}</span>
-                            <div class="ratting">
-                                @if ($tour->average_rating !== null)
-                                    <i class="fas fa-star"></i>
-                                    <span>
-                                        {{ number_format((float) $tour->average_rating, 1, ',', '.') }}/5
-                                    </span>
-                                @else
-                                    <span>Chưa có đánh giá</span>
-                                @endif
-                            </div>
                         </div>
                         <h6><a
                                 href="{{ route('tour-detail', ['id' => $tour->tourid]) }}">{{ $tour->title }}</a>

@@ -38,6 +38,7 @@ Route::get(uri: '/search', action: [SearchController::class, 'index'])->name('se
 //login, register, logout
 Route::get('/login', [LoginController::class, 'index'])
     ->name('login');
+Route::get('/register', [LoginController::class, 'index'])->name('register.form');
 Route::post('/register', [LoginController::class, 'register'])
     ->middleware('throttle:5,1,register')
     ->name('register');

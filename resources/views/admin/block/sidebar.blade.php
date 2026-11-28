@@ -15,21 +15,10 @@
         <a href="{{ route('admin.tours.index') }}" class="{{ request()->routeIs('admin.tours.*') ? 'active' : '' }}">
             Danh sách tour
         </a>
-        <details class="admin-menu" open>
-            <summary>Quản lý đơn đặt tour</summary>
-
-            <div class="ps-3">
-                {{-- <a href="{{ route('admin.dashboard') }}"
-                    class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                    Danh sách đặt tour
-                </a> --}}
-
-                <a href="{{ route('admin.bookings.index') }}"
-                    class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}">
-                    Đơn đặt tour
-                </a>
-            </div>
-        </details>
+        <a href="{{ route('admin.bookings.index') }}"
+            class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}">
+            Đơn đặt tour
+        </a>
         <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
             Quản lý khách hàng
         </a>

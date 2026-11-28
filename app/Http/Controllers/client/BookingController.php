@@ -142,6 +142,7 @@ class BookingController extends Controller
             $booking->specialRequests = $data['specialRequests'] ?? null;
 
             $booking->bookingStatus = 'pending';
+            $booking->paymentStatus = 'unpaid';
 
             $booking->save();
             return $booking;

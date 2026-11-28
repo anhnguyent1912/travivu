@@ -19,15 +19,12 @@ class TourController extends Controller
         $filters = $request->validate([
             'domain' => ['nullable', 'in:b,t,n'],
             'destination' => ['nullable', 'string', 'max:255'],
-            'rating' => ['nullable', 'integer', 'between:1,5'],
             'duration' => ['nullable', 'in:1n1d,3n2d,4n3d,5n4d'],
             'min_price' => ['nullable', 'numeric', 'between:100000,10000000'],
             'max_price' => ['nullable', 'numeric', 'between:100000,10000000'],
             'sort' => ['nullable', 'in:default,new,old,high-to-low,low-to-high'],
         ], [
             'domain.in' => 'Khu vực không hợp lệ.',
-            'rating.integer' => 'Số sao phải là số nguyên.',
-            'rating.between' => 'Số sao phải từ 1 đến 5.',
             'duration.in' => 'Thời gian tour không hợp lệ.',
             'min_price.numeric' => 'Giá thấp nhất phải là số.',
             'max_price.numeric' => 'Giá cao nhất phải là số.',

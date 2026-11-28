@@ -31,18 +31,23 @@ class Home extends Model
 
         return $getTour;
     }
-    public function getPopularDestinations()
+    public function getPopularDestinations(?int $limit = 6)
     {
-        return DB::table('tbl_tour as t')
+        $query = DB::table('tbl_tour as t')
             ->leftJoin('tbl_images as i', 'i.tourid', '=', 't.tourid')
             ->whereIn('t.display_position', ['both', 'tours'])
             ->where('t.destination', '<>', '')
             ->select('t.destination')
             ->selectRaw("MIN(NULLIF(i.imageURL, '')) AS photo")
-            ->groupBy('t.destination')
-            ->orderByRaw('COUNT(DISTINCT t.tourid) DESC')
-            ->orderBy('t.destination')
-            ->limit(6)
-            ->get();
+            ->selectRaw('GROUP_CONCAT(DISTINCT t.domain) AS domains')
+            ->groupBy('t.destination');
+
+        if ($limit !== null) {
+            $query->orderByRaw('COUNT(DISTINCT t.tourid) DESC')
+                ->orderBy('t.destination')
+                ->limit($limit);
+        }
+
+        return $query->get();
     }
 }

@@ -57,33 +57,6 @@
                             </li>
                         </ul>
                     </div>
-                    {{-- <div class="widget widget-reviews">
-                        <h6 class="widget-title">Đánh giá</h6>
-                        <ul class="radio-filter">
-                            <li>
-                                <input class="form-check-input" type="radio" name="rating" id="rating_all"
-                                    value="" @checked(!request()->filled('rating'))>
-                                <label for="rating_all">Tất cả</label>
-                            </li>
-                            @foreach ([5, 4, 3, 2, 1] as $star)
-                                <li>
-                                    <input class="form-check-input" type="radio" name="rating"
-                                        id="rating_{{ $star }}" value="{{ $star }}"
-                                        @checked(request('rating') == $star)>
-                                    <label for="rating_{{ $star }}">
-                                        <span class="ratting" aria-hidden="true">
-                                            @for ($i = 1; $i <= $star; $i++)
-                                                <i class="fas fa-star"></i>
-                                            @endfor
-                                        </span>
-                                        <span>
-                                            {{ $star }} sao
-                                        </span>
-                                    </label>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div> --}}
 
                     <div class="widget widget-languages">
                         <h6 class="widget-title">Thời gian</h6>

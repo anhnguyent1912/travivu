@@ -14,10 +14,11 @@ use Illuminate\Support\Facades\URL;
 
 class LoginController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $title = 'Đăng nhập';
-        return view(view: 'clients.login', data: compact('title'));
+        $showRegister = $request->routeIs('register.form');
+        $title = $showRegister ? 'Đăng ký' : 'Đăng nhập';
+        return view('clients.login', compact('title', 'showRegister'));
     }
 
 

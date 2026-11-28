@@ -12,7 +12,7 @@ class BlogController extends Controller
      */
     public function index()
     {
-        $title = 'Blog';
+        $title = 'Cẩm nang du lịch';
         return view('clients.blogs', compact('title'));
     }
 

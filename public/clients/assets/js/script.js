@@ -299,6 +299,7 @@
         $('.destinations-active').imagesLoaded(function () {
 			var items = $('.destinations-active').isotope({
 				itemSelector: '.item',
+				layoutMode: 'fitRows',
 				percentPosition: true,
 			});
 			// items on button click

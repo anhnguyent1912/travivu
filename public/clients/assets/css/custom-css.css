@@ -729,6 +729,55 @@
     font-weight: 600;
 }
 
+.travel-guides .blog-item {
+    display: grid;
+    align-items: start;
+    gap: 18px;
+    padding: 20px;
+}
+
+.travel-guides .blog-item .image img {
+    display: block;
+    max-width: 100%;
+    max-height: 160px;
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 10px;
+}
+
+.travel-guides .blog-item .content {
+    padding: 0;
+}
+
+.travel-guides .blog-item .theme-btn {
+    margin-top: 0;
+}
+
+.travel-guides .blog-sidebar .widget {
+    padding: 24px 20px;
+}
+
+@media (min-width: 768px) {
+    .travel-guides .blog-item {
+        grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .page-wrapper:has(.travel-guides) {
+        overflow: clip;
+    }
+
+    .travel-guides .blog-sidebar {
+        position: sticky;
+        top: 150px;
+        max-height: calc(100vh - 166px);
+        overflow-y: auto;
+    }
+}
+
+.travel-guides article[id],
 #tour-booking {
     scroll-margin-top: 170px;
 }
@@ -743,6 +792,7 @@
         justify-content: flex-start;
     }
 
+    .travel-guides article[id],
     #tour-booking {
         scroll-margin-top: 130px;
     }
@@ -772,22 +822,60 @@
     margin-top: auto;
 }
 
-.tour-grid-wrap .tour-grid .image img {
+.tour-grid-wrap .tour-grid .image img,
+.destinations-active .destination-item .image img {
     display: block;
     aspect-ratio: 8 / 5;
     object-fit: cover;
 }
 
-/* các biểu tượng mạng xã hội trong footer */
-.main-footer .social-style-one a {
-    display: inline-flex;
+/* Thẻ thông tin và cụm ảnh trang Liên hệ */
+.contact-info-area .contact-info-item {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 0;
+    gap: 16px;
+    padding: 22px;
+}
+
+.contact-info-area .contact-info-item .icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin: 0;
     line-height: 1;
 }
 
-.main-footer .social-style-one a i {
+.contact-info-area .contact-info-item h5 {
+    margin-bottom: 4px;
+}
+
+.contact-images-part .circle-logo {
+    width: clamp(88px, 26%, 132px);
+    height: auto;
+    aspect-ratio: 1;
+    border-width: 4px;
+}
+
+.contact-images-part .circle-logo img {
+    max-width: 55%;
+    margin: 0;
+}
+
+/* các biểu tượng mạng xã hội trong footer */
+.main-footer .social-style-one > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin: 0 5px;
+    border-radius: 50%;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    line-height: 1;
+}
+
+.main-footer .social-style-one i {
     display: block;
     margin: 0;
     line-height: 1;

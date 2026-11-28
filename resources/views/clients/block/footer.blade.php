@@ -13,28 +13,24 @@
                         <p>Chúng tôi biên soạn các hành trình riêng biệt phù hợp với sở thích của bạn, đảm bảo mọi
                             chuyến đi đều
                             liền mạch và làm phong phú thêm những viên ngọc ẩn giấu</p>
-                        <div class="social-style-one mt-15">
-                            <a href="contact.html"><i class="fab fa-facebook-f"></i></a>
-                            <a href="contact.html"><i class="fab fa-youtube"></i></a>
-                            <a href="contact.html"><i class="fab fa-pinterest"></i></a>
-                            <a href="contact.html"><i class="fab fa-twitter"></i></a>
+                        <div class="social-style-one mt-15" aria-hidden="true">
+                            <span><i class="fab fa-facebook-f"></i></span>
+                            <span><i class="fab fa-youtube"></i></span>
+                            <span><i class="fab fa-pinterest"></i></span>
+                            <span><i class="fab fa-twitter"></i></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-xl-5 col-lg-6" @unless($disableAos ?? false) data-aos="fade-up" data-aos-delay="50" data-aos-duration="1500"
                     data-aos-offset="50" @endunless>
-                    <div class="section-title counter-text-wrap mb-35">
-                        <h2>Đăng ký nhận bản tin</h2>
-                        <p>Website <span class="count-text plus" data-speed="3000" data-stop="34500">0</span> trải
-                            nghiệm phổ biến nhất mà bạn sẽ nhớ</p>
+                    <div class="section-title mb-25">
+                        <h2>Tạo tài khoản Vivutravel</h2>
+                        <p>Đặt tour và theo dõi các chuyến đi của bạn.</p>
                     </div>
-                    <form class="newsletter-form mb-50" action="#">
-                        <input id="news-email" type="email" placeholder="Địa chỉ email">
-                        <button type="submit" class="theme-btn bgc-secondary style-two">
-                            <span data-hover="Đăng ký">Đăng ký</span>
-                            <i class="fal fa-arrow-right"></i>
-                        </button>
-                    </form>
+                    <a href="{{ route('register.form') }}" class="theme-btn bgc-secondary style-two mb-50">
+                        <span data-hover="Đăng ký">Đăng ký</span>
+                        <i class="fal fa-arrow-right" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -56,7 +52,7 @@
                         <div class="footer-title"><h5>Vivutravel</h5></div>
                         <ul class="list-style-three">
                             <li><a href="{{ route('about') }}">Về Vivutravel</a></li>
-                            <li><a href="{{ route('blog') }}">Blog du lịch</a></li>
+                            <li><a href="{{ route('blog') }}">Cẩm nang du lịch</a></li>
                             <li><a href="{{ route('contact') }}">Liên hệ với chúng tôi</a></li>
                         </ul>
                     </div>

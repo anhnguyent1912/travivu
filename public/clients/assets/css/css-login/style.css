@@ -13,10 +13,6 @@
     background: white;
 }
 
-.main-login .signup {
-    display: none;
-}
-
 .main-login .account-image {
     width: 100%;
     max-width: 300px;

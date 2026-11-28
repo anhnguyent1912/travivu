@@ -80,7 +80,7 @@
                                         </li>
                                         <li><a href="{{ route('destination') }}">Điểm đến</a></li>
                                         <li><a href="{{ route('contact') }}">Liên hệ</a></li>
-                                        <li class="#"><a href="{{route('blog')}}">blog</a>
+                                        <li class="{{ request()->routeIs('blog') ? 'active' : '' }}"><a href="{{ route('blog') }}">Cẩm nang</a>
                                         </li>
                                     </ul>
                                 </div>

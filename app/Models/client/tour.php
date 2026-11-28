@@ -95,19 +95,8 @@ class tour extends Model
     }
     public function filterTour(array $filters = [])
     {
-        // Tính điểm trung bình của từng tour.
-        $ratings = DB::table('tbl_reviews')
-            ->select('tourid')
-            ->selectRaw('AVG(rating) AS average_rating')
-            ->groupBy('tourid');
-
-        // Lấy tour kèm điểm trung bình.
         $query = DB::table($this->table . ' as tours')
-            ->leftJoinSub($ratings, 'ratings', function ($join) {
-                $join->on('tours.tourid', '=', 'ratings.tourid');
-            })
-            ->select('tours.*', 'ratings.average_rating');
-        $query->whereIn('tours.display_position', ['both', 'tours']);
+            ->whereIn('tours.display_position', ['both', 'tours']);
 
         // Lọc theo miền
         if (!empty($filters['domain'])) {
@@ -138,14 +127,6 @@ class tour extends Model
             );
         }
 
-        // Đúng số sao trung bình đã chọn.
-        if (isset($filters['rating'])) {
-            $query->where(
-                'ratings.average_rating',
-                '=',
-                (int) $filters['rating']
-            );
-        }
 
         // Khoảng giá người lớn.
         if (isset($filters['min_price'])) {
@@ -178,7 +159,7 @@ class tour extends Model
         // Phân trang và giữ cả bộ lọc lẫn lựa chọn sắp xếp.
         $tours = $query
             ->paginate(12)
-            ->withQueryString();
+            ->appends($filters);
 
         // Lấy ảnh cho các tour thuộc trang hiện tại.
         $images = self::orderedImages()

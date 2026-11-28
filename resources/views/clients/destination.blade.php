@@ -1,220 +1,50 @@
 @include('clients.block.header_2')
 @include('clients.block.banner_2')
 
-<!-- Popular Destinations Area start -->
 <section class="popular-destinations-area pt-100 pb-90 rel z-1">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-                <div class="section-title text-center counter-text-wrap mb-40" data-aos="fade-up"
-                    data-aos-duration="1500" data-aos-offset="50">
-                    <h2>Khám phá các điểm đến phổ biến</h2>
-                    <p>Wedsite với <span class="count-text plus" data-speed="3000" data-stop="500">0</span>trải nghiệm phổ
-                        biến nhất mà bạn sẽ nhớ</p>
-                    <ul class="destinations-nav mt-30">
-                        <li data-filter="*" class="active">Tất cả</li>
-                        <li data-filter=".features">Miền Bắc</li>
-                        <li data-filter=".recent">Miền Trung</li>
-                        <li data-filter=".city">Miền Nam</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="section-title text-center mb-40">
+            <h2>Khám phá các điểm đến</h2>
+            @if ($destinations->isNotEmpty())
+                <ul class="destinations-nav mt-30">
+                    <li data-filter="*" class="active">Tất cả</li>
+                    <li data-filter=".mien-bac">Miền Bắc</li>
+                    <li data-filter=".mien-trung">Miền Trung</li>
+                    <li data-filter=".mien-nam">Miền Nam</li>
+                </ul>
+            @endif
         </div>
-        <div class="container">
-            <div class="row gap-10 destinations-active justify-content-center">
-                <div class="col-xl-3 col-md-6 item recent rating">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-duration="1500"
-                        data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination1.jpg" alt="Destination">
+
+        <div class="row destinations-active">
+            @forelse ($destinations as $place)
+                @php
+                    $regions = explode(',', $place->domains ?? '');
+                    $photo = $place->photo
+                        ? asset('clients/assets/images/image-tour/' . $place->photo)
+                        : asset('clients/assets/images/destinations/destination1.jpg');
+                @endphp
+
+                <div @class([
+                    'item col-12 col-sm-6 col-lg-4 col-xl-3',
+                    'mien-bac' => in_array('b', $regions, true),
+                    'mien-trung' => in_array('t', $regions, true),
+                    'mien-nam' => in_array('n', $regions, true),
+                ])>
+                    <a href="{{ route('Tour', ['destination' => $place->destination]) }}"
+                       class="destination-item style-two d-block">
+                        <div class="image d-block">
+                            <img src="{{ $photo }}" alt="" class="w-100">
                         </div>
                         <div class="content">
-                            <h6><a href="destination-details.html">Biển Đà Nẵng</a></h6>
-                            <span class="time">5352+ tours & 856+Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
+                            <h6>{{ $place->destination }}</h6>
+                            <span class="more" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
                         </div>
-                    </div>
+                    </a>
                 </div>
-                <div class="col-xl-3 col-md-6 item features">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-delay="100"
-                        data-aos-duration="1500" data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination2.jpg" alt="Destination">
-                        </div>
-                        <div class="content">
-                            <h6><a href="destination-details.html">Vịnh Hạ Long</a></h6>
-                            <span class="time">5352+ tours & 856+Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 item recent city rating">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-delay="200"
-                        data-aos-duration="1500" data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination3.jpg" alt="Destination">
-                        </div>
-                        <div class="content">
-                            <h6><a href="destination-details.html">Phú Quốc</a></h6>
-                            <span class="time">5352+ tours & 856+Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 item city features">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-duration="1500"
-                        data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination4.jpg" alt="Destination">
-                        </div>
-                        <div class="content">
-                            <h6><a href="destination-details.html">Vũng Tàu</a></h6>
-                            <span class="time">5352+ tours & 856+Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-md-6 item recent">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-delay="100"
-                        data-aos-duration="1500" data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination5.jpg" alt="Destination">
-                        </div>
-                        <div class="content">
-                            <h6><a href="destination-details.html">Hội An</a></h6>
-                            <span class="time">5352+ tours & 856+ Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-3 col-md-6 item features rating">
-                    <div class="destination-item style-two" data-aos="flip-up" data-aos-delay="200"
-                        data-aos-duration="1500" data-aos-offset="50">
-                        <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                            <img src="assets/images/destinations/destination6.jpg" alt="Destination">
-                        </div>
-                        <div class="content">
-                            <h6><a href="destination-details.html">Nghệ An</a></h6>
-                            <span class="time">5352+ tours & 856+ Hoạt Động</span>
-                            <a href="#" class="more"><i class="fas fa-chevron-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            @empty
+                <p class="item col-12 text-center">Chưa có điểm đến để hiển thị.</p>
+            @endforelse
         </div>
     </div>
 </section>
-<!-- Popular Destinations Area end -->
-
-<!-- Hot Deals Area start -->
-{{-- <section class="hot-deals-area pt-70 pb-50 rel z-1">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-12">
-                <div class="section-title text-center counter-text-wrap mb-50" data-aos="fade-up"
-                    data-aos-duration="1500" data-aos-offset="50">
-                    <h2>Discover Hot Deals</h2>
-                    <p>One site <span class="count-text plus" data-speed="3000" data-stop="34500">0</span> most
-                        popular experience you’ll remember</p>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-4 col-md-6">
-                <div class="destination-item style-four no-border" data-aos="flip-left" data-aos-duration="1500"
-                    data-aos-offset="50">
-                    <div class="image">
-                        <span class="badge">10% Off</span>
-                        <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                        <img src="assets/images/destinations/hot-deal1.jpg" alt="Hot Deal">
-                    </div>
-                    <div class="content">
-                        <span class="location"><i class="fal fa-map-marker-alt"></i> City of Venice, Italy</span>
-                        <h5><a href="tour-details.html">Venice Grand Canal, Metropolitan Summer in Venice</a></h5>
-                    </div>
-                    <div class="destination-footer">
-                        <span class="price"><span>$58.00</span>/person</span>
-                        <div class="ratting">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                        </div>
-                    </div>
-                    <a href="destination-details.html" class="theme-btn style-three">
-                        <span data-hover="Explore">Explore</span>
-                        <i class="fal fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="destination-item style-four no-border" data-aos="flip-left" data-aos-duration="1500"
-                    data-aos-offset="50">
-                    <div class="image">
-                        <span class="badge">10% Off</span>
-                        <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                        <img src="assets/images/destinations/hot-deal2.jpg" alt="Hot Deal">
-                    </div>
-                    <div class="content">
-                        <span class="location"><i class="fal fa-map-marker-alt"></i> Kyoto, Japan</span>
-                        <h5><a href="tour-details.html">Japan, Kyoto, travel, and people in Kyoto, Japan by Sorasak</a>
-                        </h5>
-                    </div>
-                    <div class="destination-footer">
-                        <span class="price"><span>$58.00</span>/person</span>
-                        <div class="ratting">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                        </div>
-                    </div>
-                    <a href="destination-details.html" class="theme-btn style-three">
-                        <span data-hover="Explore">Explore</span>
-                        <i class="fal fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="destination-item style-four no-border" data-aos="flip-left" data-aos-duration="1500"
-                    data-aos-offset="50">
-                    <div class="image">
-                        <span class="badge">10% Off</span>
-                        <a href="#" class="heart"><i class="fas fa-heart"></i></a>
-                        <img src="assets/images/destinations/hot-deal3.jpg" alt="Hot Deal">
-                    </div>
-                    <div class="content">
-                        <span class="location"><i class="fal fa-map-marker-alt"></i> Tamnougalt, Morocco</span>
-                        <h5><a href="tour-details.html">Camels on desert under blue sky Morocco, Sahara.</a></h5>
-                    </div>
-                    <div class="destination-footer">
-                        <span class="price"><span>$58.00</span>/person</span>
-                        <div class="ratting">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                        </div>
-                    </div>
-                    <a href="destination-details.html" class="theme-btn style-three">
-                        <span data-hover="Explore">Explore</span>
-                        <i class="fal fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section> --}}
-<!-- Hot Deals Area end -->
-
-
 @include('clients.block.footer')

@@ -14,6 +14,7 @@
             <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
         @endif
 
+        @if (!$showRegister)
         <section class="sign-in account-card" aria-labelledby="login-title">
             <div class="row align-items-center g-4">
                 <div class="col-md-5 text-center d-none d-md-block">
@@ -48,12 +49,13 @@
                     </a>
                     <p class="text-center mt-4 mb-0">
                         Chưa có tài khoản?
-                        <a href="#register-form" class="signup-image-link">Đăng ký ngay</a>
+                        <a href="{{ route('register.form') }}" class="signup-image-link">Đăng ký ngay</a>
                     </p>
                 </div>
             </div>
         </section>
 
+        @else
         <section class="signup account-card" aria-labelledby="register-title">
             <div class="row align-items-center g-4">
                 <div class="col-md-5 text-center d-none d-md-block">
@@ -95,11 +97,12 @@
                     </form>
                     <p class="text-center mt-4 mb-0">
                         Đã có tài khoản?
-                        <a href="#login-form" class="signup-image-link">Đăng nhập</a>
+                        <a href="{{ route('login') }}" class="signup-image-link">Đăng nhập</a>
                     </p>
                 </div>
             </div>
         </section>
+        @endif
     </div>
 </main>
 @include('clients.block.footer', ['disableAos' => true, 'hideSessionAlert' => true])

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\client;
 
 use App\Http\Controllers\Controller;
+use App\Models\client\Home;
 use Illuminate\Http\Request;
 
 class DestinationController extends Controller
@@ -10,10 +11,12 @@ class DestinationController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Home $home)
     {
         $title = 'Điểm đến';
-        return view(view: 'clients.Destination', data: compact('title'));
+        $destinations = $home->getPopularDestinations(null);
+
+        return view('clients.destination', compact('title', 'destinations'));
     }
 
     /**
