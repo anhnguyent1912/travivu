@@ -11,7 +11,7 @@
                 <h1 id="error-heading" class="mb-20">Có vẻ bạn đã lạc đường!</h1>
                 <p class="mb-30">
                     Trang bạn đang tìm có thể đã được di chuyển, bị xóa hoặc đường dẫn chưa chính xác.
-                    Hãy trở về trang chủ hoặc khám phá những tour du lịch đang có tại Travivu.
+                    Hãy trở về trang chủ hoặc khám phá những tour du lịch đang có tại Vivutravel.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
                     <a href="{{ route('home') }}" class="theme-btn style-two bgc-secondary">

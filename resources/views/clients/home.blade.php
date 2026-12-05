@@ -7,7 +7,7 @@
             <div class="col-lg-12">
                 <div class="section-title text-white text-center counter-text-wrap mb-70" data-aos="fade-up"
                     data-aos-duration="1500" data-aos-offset="50">
-                    <h2>Khám phá kho báu việt nam cùng Travivu</h2>
+                    <h2>Khám phá kho báu việt nam cùng Vivutravel</h2>
                     <p>Website với <span class="count-text plus" data-speed="3000" data-stop="1240">0</span> địa điểm
                         phổ biến nhất mà bạn sẽ nhớ</p>
                 </div>

@@ -26,6 +26,9 @@
                     <label for="start_date" class="title">Ngày khởi hành</label>
                     <input type="date" id="start_date" name="start_date"
                         min="{{ today()->toDateString() }}" value="{{ old('start_date') }}">
+                    @error('start_date')
+                        <small class="text-danger">{{ $message }}</small>
+                    @enderror
                 </div>
                 <div class="search-button">
                     <button class="theme-btn" type="submit">

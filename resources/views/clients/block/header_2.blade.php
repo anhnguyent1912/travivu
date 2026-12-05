@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Title -->
-    <title>Tralvivu - {{ $title }}</title>
+    <title>Vivutravel - {{ $title }}</title>
     <!-- Favicon Icon -->
     <link rel="shortcut icon" href="{{asset('clients/assets/images/logos/favicon.png')}}" type="image/x-icon">
     <!-- Google Fonts -->
@@ -34,7 +34,6 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
     <link rel="stylesheet" href="{{asset('clients/assets/css/custom-css.css')}}">
-    //pro5
     <link rel="stylesheet" href="{{ asset('clients/assets/css/profile.css') }}">
     @stack('styles')
 </head>

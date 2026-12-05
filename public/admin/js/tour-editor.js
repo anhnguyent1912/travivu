@@ -61,6 +61,27 @@ document.getElementById('add-day').addEventListener('click', () => {
     dayList.appendChild(day);
     day.querySelector('input').focus();
 });
+const startDateField = form.elements.startDate;
+const endDateField = form.elements.endDate;
+const durationField = form.elements.time;
+
+function updateEndDate() {
+    const match = durationField.value.match(/(\d+)\s*ngày/i);
+    const days = match ? Number(match[1]) : 0;
+
+    if (!startDateField.value || days < 1) {
+        endDateField.value = '';
+        return;
+    }
+
+    const endDate = new Date(startDateField.value + 'T00:00:00Z');
+    endDate.setUTCDate(endDate.getUTCDate() + days - 1);
+    endDateField.value = endDate.toISOString().slice(0, 10);
+}
+
+startDateField.addEventListener('input', updateEndDate);
+durationField.addEventListener('input', updateEndDate);
+updateEndDate();
 
 const priceFormat = new Intl.NumberFormat('vi-VN');
 function updatePreview() {
