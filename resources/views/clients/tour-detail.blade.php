@@ -55,10 +55,14 @@
                         <strong>{{ number_format($tourdetail->priceAdult, 0, ',', '.') }}</strong>
                         <span>VND</span>
                     </p>
+                    @if ($bookingNotice)
+                        <strong class="text-muted">{{ $bookingNotice }}</strong>
+                    @else
                     <a href="#tour-booking" class="theme-btn style-two bgc-secondary w-100 justify-content-center">
                         <span data-hover="Đặt ngay">Đặt ngay</span>
                         <i class="fal fa-arrow-right" aria-hidden="true"></i>
                     </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -136,7 +140,7 @@
 
                     <div id="tour-booking" class="widget widget-booking" tabindex="-1">
                         <h5 class="widget-title">Thông tin tour</h5>
-                        <form id="booking-form" action="{{ route('checkout', ['tourid' => $tourdetail->tourid]) }}"method="GET">
+                        <form id="booking-form" action="{{ route('checkout', ['tourid' => $tourdetail->tourid]) }}" method="GET">
                             {{-- Thông báo lưu đơn--}}
                             @if (session('booking_success'))
                                 <div class="alert alert-success" role="status">
@@ -164,6 +168,7 @@
                             </div>
 
                             <p>Thời gian: {{ $tourdetail->time }}</p>
+                            <p>Số chỗ còn: <strong>{{ $remainingSeats }}</strong></p>
 
                             <hr>
 
@@ -175,6 +180,7 @@
 
                                 <input type="number" id="adult_quantity" name="adult_quantity" class="form-control"
                                     min="1" max="100" step="1"
+                                    data-price="{{ (int) round($tourdetail->priceAdult) }}"
                                     value="{{ old('adult_quantity', 1) }}" required>
 
                                 @error('adult_quantity')
@@ -190,6 +196,7 @@
 
                                 <input type="number" id="child_quantity" name="child_quantity" class="form-control"
                                     min="0" max="100" step="1"
+                                    data-price="{{ (int) round($tourdetail->priceChild) }}"
                                     value="{{ old('child_quantity', 0) }}" required>
 
                                 @error('child_quantity')
@@ -245,7 +252,14 @@
                                 @enderror
                             </div> --}}
 
-                            @auth
+                            <p class="d-flex justify-content-between gap-2 border-top pt-3">
+                                Tổng tiền dự kiến
+                                <strong id="tour-estimate" aria-live="polite">—</strong>
+                            </p>
+
+                            @if ($bookingNotice)
+                                <p class="text-muted">{{ $bookingNotice }}</p>
+                            @elseif (auth()->check())
                                 <button type="submit" class="theme-btn style-two w-100 mt-15 mb-5">
                                     <span data-hover="Gửi yêu cầu đặt tour">
                                         Gửi yêu cầu đặt tour
@@ -260,7 +274,7 @@
                                         Đăng nhập để đặt tour
                                     </span>
                                 </a>
-                            @endauth
+                            @endif
 
                             <div class="text-center">
                                 <a href="{{ route('contact') }}">Cần giúp đỡ?</a>

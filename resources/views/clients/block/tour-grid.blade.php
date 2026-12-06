@@ -4,7 +4,11 @@
             <div class="col-xl-4 col-md-6 d-flex">
                 <div class="destination-item tour-grid style-three bgc-lighter">
                     <div class="image">
-                        <span class="badge bgc-pink">yêu thích</span>
+                        @if ($tour->startDate && $tour->startDate <= today()->toDateString())
+                            <span class="badge bg-dark">Đã hết hạn đặt</span>
+                        @else
+                            <span class="badge bgc-pink">yêu thích</span>
+                        @endif
                         @if ($tour->images->isNotEmpty())
                             <img src="{{ asset('clients/assets/images/image-tour/' . $tour->images->first()) }}"
                                 alt="{{ $tour->title }}">
@@ -18,6 +22,9 @@
                         <h6><a
                                 href="{{ route('tour-detail', ['id' => $tour->tourid]) }}">{{ $tour->title }}</a>
                         </h6>
+                        <p class="small mt-auto mb-2"><i class="far fa-calendar-alt" aria-hidden="true"></i>
+                            Khởi hành: {{ $tour->startDate ? date('d/m/Y', strtotime($tour->startDate)) : 'Chưa cập nhật' }}
+                        </p>
                         <ul class="blog-meta">
                             <li><i class="far fa-clock"></i> {{ $tour->time }}</li>
                             <li><i class="far fa-user"></i>{{ $tour->quantity }}</li>

@@ -99,13 +99,7 @@ class BookingController extends Controller
             $numChildren = (int)$data['child_quantity'];
             $requestSeats = $numAdults + $numChildren;
 
-            //Tính số chỗ đã được giữ
-            $reservedSeats = (int) DB::table('tbl_booking')
-                ->where('tourid', $tourid)
-                ->whereIn('bookingStatus', ['pending', 'confirmed'])
-                ->sum(DB::raw('numAdults + numChildren'));
-
-            $remainingSeats = max(0, (int) $tour->quantity - $reservedSeats);
+            $remainingSeats = Booking::remainingSeats($tour->tourid, $tour->quantity);
             if ($requestSeats > $remainingSeats) {
                 throw ValidationException::withMessages([
                     'booking' => "Tour chỉ còn {$remainingSeats} chỗ.",

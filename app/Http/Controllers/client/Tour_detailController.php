@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Contracts\View\Factory;
 use App\Models\client\tour;
+use App\Models\client\Booking;
 
 class Tour_detailController extends Controller
 {
@@ -22,7 +23,15 @@ class Tour_detailController extends Controller
 
         $tourdetail = $this->tour->gettourdetail($id);
         abort_if($tourdetail === null, 404);
-        return view(view: 'clients.tour-detail', data: compact('title', 'tourdetail'));
+        $remainingSeats = Booking::remainingSeats($tourdetail->tourid, $tourdetail->quantity);
+        $bookingNotice = match (true) {
+            !$tourdetail->startDate => 'Chưa có ngày khởi hành',
+            $tourdetail->startDate <= today()->toDateString() => 'Đã hết hạn đặt',
+            (int) $tourdetail->availability !== 1 => 'Đã đóng nhận đặt',
+            $remainingSeats === 0 => 'Đã hết chỗ',
+            default => null,
+        };
+        return view('clients.tour-detail', compact('title', 'tourdetail', 'remainingSeats', 'bookingNotice'));
     }
 
     /**

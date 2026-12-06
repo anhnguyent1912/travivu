@@ -817,10 +817,6 @@
     flex: 1;
 }
 
-.tour-grid-wrap .tour-grid .content .blog-meta {
-    margin-top: auto;
-}
-
 .tour-grid-wrap .tour-grid .image img,
 .destinations-active .destination-item .image img {
     display: block;
