@@ -880,6 +880,34 @@
     line-height: 1;
 }
 /* Trang kết quả đặt tour */
+.booking-status {
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: #eef0ed;
+    color: #485147;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.booking-status[data-status="pending"] {
+    background: #fff1d6;
+    color: #784b09;
+}
+
+.booking-status[data-status="confirmed"] {
+    background: #e6f3e8;
+    color: #256137;
+}
+
+.booking-facts p {
+    margin: 0 0 4px;
+}
+
+.booking-total {
+    color: #256137;
+    font-variant-numeric: tabular-nums;
+}
+
 .booking-success-page {
     padding: 170px 0 60px;
     background: #f7f8f5;

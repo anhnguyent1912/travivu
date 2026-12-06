@@ -24,7 +24,7 @@
                         </ul>
                         <div class="destination-footer">
                             <span
-                                class="price"><span>{{ number_format($tour->priceAdult, 0, ',', '.') }}</span>VND
+                                class="price"><span>{{ number_format($tour->priceAdult, 0, ',', '.') }}</span> VND
                                 / người</span>
                             <a href="{{ route('tour-detail', ['id' => $tour->tourid]) }}"
                                 class="theme-btn style-two style-three">

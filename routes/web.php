@@ -23,6 +23,7 @@ use App\Http\Controllers\InformationController;
 // Route::get('/', function () {
 //     return view('home');
 // });
+
 //home
 Route::get(uri: '/', action: [HomeController::class, 'index'])->name('home');
 Route::fallback(function () {
@@ -30,7 +31,6 @@ Route::fallback(function () {
 });
 Route::get(uri: '/about', action: [AboutController::class, 'index'])->name('about');
 Route::get(uri: '/Tour', action: [TourController::class, 'index'])->name('Tour');
-// Route::get(uri: '/booking', action: [BookingController::class, 'index'])->name('booking');  
 Route::get(uri: '/contact', action: [ContactController::class, 'index'])->name('contact');
 Route::get('/checkout/{tourid}', [CheckoutController::class, 'index'])->whereNumber('tourid')->middleware('auth')->name('checkout');
 Route::get(uri: '/search', action: [SearchController::class, 'index'])->name('search');
@@ -59,6 +59,7 @@ Route::get('/booking/{bookingid}/success', [BookingController::class, 'show'])->
 Route::get('/booking', [BookingController::class, 'index'])->middleware('auth')->name('booking.index');
 Route::patch('/booking/{bookingid}/cancel', [BookingController::class, 'cancel'])->whereNumber('bookingid')->middleware('auth')->name('booking.cancel');
 
+
 Route::get(uri: '/destination', action: [DestinationController::class, 'index'])->name('destination');
 Route::get(uri: '/blog', action: [BlogController::class, 'index'])->name('blog');
 //user
@@ -83,5 +84,4 @@ Route::post('/admin/tours', [AdminTourController::class, 'store'])->middleware('
 Route::get('/admin/tours/{tourid}/edit', [AdminTourController::class, 'edit'])->whereNumber('tourid')->middleware('auth:admin')->name('admin.tours.edit');
 Route::patch('/admin/tours/{tourid}', [AdminTourController::class, 'update'])->whereNumber('tourid')->middleware('auth:admin')->name('admin.tours.update');
 Route::get('/admin/users', [AdminUserController::class, 'index'])->middleware('auth:admin')->name('admin.users.index');
-Route::patch('/admin/users/{userid}/activate', [AdminUserController::class, 'activate'])
-    ->whereNumber('userid')->middleware('auth:admin')->name('admin.users.activate');
+Route::patch('/admin/users/{userid}/activate', [AdminUserController::class, 'activate'])->whereNumber('userid')->middleware('auth:admin')->name('admin.users.activate');

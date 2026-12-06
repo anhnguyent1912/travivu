@@ -61,10 +61,8 @@
                         @switch($booking->paymentMethod)
                             @case('office')
                                 Thanh toán tại văn phòng
-                                @break
-                            @case('bank')
-                                Chuyển khoản ngân hàng
-                                @break
+                            @break
+
                             @default
                                 Chưa cập nhật
                         @endswitch

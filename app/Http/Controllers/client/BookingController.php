@@ -46,7 +46,7 @@ class BookingController extends Controller
             'contactPhone' => ['required', 'string', 'regex:/\A[0-9]{10}\z/'],
             'specialRequests' => ['nullable', 'string', 'max:255'],
             'contactAddress' => ['nullable', 'string', 'max:255'],
-            'paymentMethod' => ['required', 'in:office,bank'],
+            'paymentMethod' => ['required', 'in:office'],
         ], [
             'required' => 'Vui lòng nhập :attribute.',
             'integer' => ':attribute phải là một số nguyên.',
@@ -188,22 +188,16 @@ class BookingController extends Controller
             ->where('bookingStatus', 'pending')
             ->update(['bookingStatus' => 'cancelled',]);
 
-        if (!$updated){
+        if (!$updated) {
             return back()->with(
-                'booking_error', 'Chỉ có thể hủy đơn hàng khi chưa xác nhận.'
+                'booking_error',
+                'Chỉ có thể hủy đơn hàng khi chưa xác nhận.'
             );
         }
         return back()->with(
-            'booking_success', 'Đã hủy đơn đặt tour thành công.'
+            'booking_success',
+            'Đã hủy đơn đặt tour thành công.'
         );
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
     }
 
     /**

@@ -89,13 +89,14 @@
                         
                         <!-- Nav Search -->
                         <div class="nav-search">
-                            <button class="far fa-search"></button>
-                            <form action="#" class="hide">
-                                <input type="text" placeholder="Search" class="searchbox" required="">
-                                <button type="submit" class="searchbutton far fa-search"></button>
+                            <button type="button" class="far fa-search" aria-label="Tìm kiếm"></button>
+                            <form action="{{ route('search') }}" method="GET" class="hide">
+                                <input type="text" name="destination" value="{{ request('destination') }}"
+                                    placeholder="Tìm điểm đến…" class="searchbox">
+                                <button type="submit" class="searchbutton far fa-search" aria-label="Tìm kiếm"></button>
                             </form>
                         </div>
-                        
+
                         <!-- Menu Button -->
                         <div class="menu-btns py-10">
                             <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">

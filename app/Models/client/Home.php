@@ -18,6 +18,8 @@ class Home extends Model
         // 1. Lấy danh sách tour
         $getTour = DB::table($this->table)
             ->whereIn('display_position', ['both', 'home'])
+            ->orderByDesc('tourid')
+            ->limit(4)
             ->get();
 
         // 2. Chạy vòng lặp 

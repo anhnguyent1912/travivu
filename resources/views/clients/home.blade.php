@@ -19,7 +19,7 @@
                     <div class="destination-item block_tours" data-aos="fade-up" data-aos-duration="1500"
                         data-aos-offset="50">
                         <div class="image">
-                            <a href="#" class="heart"><i class="fas fa-heart"></i></a>
+                            <span class="heart" aria-hidden="true"><i class="fas fa-heart"></i></span>
                             @if ($tour->images->isNotEmpty())
                                 <img src="{{ asset('clients/assets/images/image-tour/' . $tour->images->first()) }}"
                                     alt="{{ $tour->title }}">
@@ -32,7 +32,7 @@
                             <span class="time">{{ $tour->time }} </span>
                         </div>
                         <div class="destination-footer">
-                            <span class="price"><span>{{ number_format($tour->priceAdult, 0, ',', '.') }}</span>VND /
+                            <span class="price"><span>{{ number_format($tour->priceAdult, 0, ',', '.') }}</span> VND /
                                 người</span>
                             <a href="{{ route('tour-detail', ['id' => $tour->tourid]) }}" class="read-more">Đặt ngay <i
                                     class="fal fa-angle-right"></i></a>
@@ -91,46 +91,37 @@
 <!-- Features Area start -->
 <section class="features-area pt-100 pb-45 rel z-1">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-start gy-4">
             <div class="col-xl-6">
-                <div class="features-content-part mb-55" data-aos="fade-left" data-aos-duration="1500"
+                <div class="features-content-part" data-aos="fade-left" data-aos-duration="1500"
                     data-aos-offset="50">
-                    <div class="section-title mb-60">
-                        <h2>Trải nghiệm du lịch tuyệt đỉnh mang đến sự khác biệt cho công ty chúng tôi</h2>
+                    <div class="section-title mb-30">
+                        <h2>Lên kế hoạch chuyến đi cùng Vivutravel</h2>
                     </div>
                     <div class="features-customer-box">
                         <div class="image">
-                            <img src="{{ asset('clients/assets/images/features/features-box.jpg') }}" alt="Features">
+                            <img src="{{ asset('clients/assets/images/features/features-box.jpg') }}" alt="">
                         </div>
                         <div class="content">
-                            <div class="feature-authors mb-15">
-                                <img src="{{ asset('clients/assets/images/features/feature-author1.jpg') }}"
-                                    alt="Author">
-                                <img src="{{ asset('clients/assets/images/features/feature-author2.jpg') }}"
-                                    alt="Author">
-                                <img src="{{ asset('clients/assets/images/features/feature-author3.jpg') }}"
-                                    alt="Author">
-                                <span>4k+</span>
-                            </div>
-                            <h6>1K+ Khách hàng hài lòng</h6>
-                            <div class="divider style-two counter-text-wrap my-25"><span><span class="count-text plus"
-                                        data-speed="3000" data-stop="5">0</span> Năm</span></div>
-                            <p>Chúng tôi tự hào cung cấp các hành trình được cá nhân hóa</p>
+                            <h6>Chọn tour theo lịch của bạn</h6>
+                            <p class="mb-0">Tìm theo điểm đến và ngày khởi hành. Xem lịch trình từng ngày, giá người lớn và giá trẻ em trước khi đặt tour.</p>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="col-xl-6" data-aos="fade-right" data-aos-duration="1500" data-aos-offset="50">
-                <div class="row pb-25">
+                <div class="row g-4">
                     <div class="col-md-6">
-                        <div class="feature-item">
+                        <div class="feature-item h-100 mb-0">
                             <div class="icon"><i class="flaticon-tent"></i></div>
                             <div class="content">
                                 <h5><a href="{{ route('Tour') }}">Chinh Phục Cảnh Quan Việt Nam</a></h5>
                                 <p>Khám phá những cảnh đẹp hùng vĩ và tuyệt vời của đất nước Việt Nam.</p>
                             </div>
                         </div>
-                        <div class="feature-item">
+                    </div>
+                    <div class="col-md-6 order-md-2">
+                        <div class="feature-item h-100 mb-0">
                             <div class="icon"><i class="flaticon-tent"></i></div>
                             <div class="content">
                                 <h5><a href="{{ route('Tour') }}">Trải Nghiệm Đặc Sắc Việt Nam</a></h5>
@@ -139,14 +130,16 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="feature-item mt-20">
+                        <div class="feature-item h-100 mb-0">
                             <div class="icon"><i class="flaticon-tent"></i></div>
                             <div class="content">
                                 <h5><a href="{{ route('Tour') }}">Khám Phá Di Sản Việt Nam</a></h5>
                                 <p>Khám phá các di sản thế giới và những kỳ quan thiên nhiên nổi tiếng.</p>
                             </div>
                         </div>
-                        <div class="feature-item">
+                    </div>
+                    <div class="col-md-6 order-md-3">
+                        <div class="feature-item h-100 mb-0">
                             <div class="icon"><i class="flaticon-tent"></i></div>
                             <div class="content">
                                 <h5><a href="{{ route('Tour') }}">Vẻ Đẹp Thiên Nhiên Việt</a></h5>
@@ -180,7 +173,7 @@
                     style="background-image: url({{ asset('clients/assets/images/cta/cta2.jpg') }});">
                     <span class="category">Bãi biển</span>
                     <h2>Bãi trong xanh dạt dào ở Việt Nam</h2>
-                    <a href="{{ route('Tour') }}" class="theme-btn style-two">
+                    <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
                         <span data-hover="Khám phá">Khám phá</span>
                         <i class="fal fa-arrow-right"></i>
                     </a>
@@ -190,7 +183,7 @@
                 <div class="cta-item"
                     style="background-image: url({{ asset('clients/assets/images/cta/cta3.jpg') }});">
                     <span class="category">Thác nước</span>
-                    <h2>Thác nước lớn nhất Việt NamKhám phá</h2>
+                    <h2>Thác nước lớn nhất Việt Nam</h2>
                     <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
                         <span data-hover="Khám phá">Khám phá</span>
                         <i class="fal fa-arrow-right"></i>

@@ -12,7 +12,7 @@
                         </div>
                         <p>Chúng tôi biên soạn các hành trình riêng biệt phù hợp với sở thích của bạn, đảm bảo mọi
                             chuyến đi đều
-                            liền mạch và làm phong phú thêm những viên ngọc ẩn giấu</p>
+                            liền mạch và làm phong phú thêm những viên ngọc ẩn giấu.</p>
                         <div class="social-style-one mt-15" aria-hidden="true">
                             <span><i class="fab fa-facebook-f"></i></span>
                             <span><i class="fab fa-youtube"></i></span>
@@ -23,14 +23,25 @@
                 </div>
                 <div class="col-xl-5 col-lg-6" @unless($disableAos ?? false) data-aos="fade-up" data-aos-delay="50" data-aos-duration="1500"
                     data-aos-offset="50" @endunless>
-                    <div class="section-title mb-25">
-                        <h2>Tạo tài khoản Vivutravel</h2>
-                        <p>Đặt tour và theo dõi các chuyến đi của bạn.</p>
-                    </div>
-                    <a href="{{ route('register.form') }}" class="theme-btn bgc-secondary style-two mb-50">
-                        <span data-hover="Đăng ký">Đăng ký</span>
-                        <i class="fal fa-arrow-right" aria-hidden="true"></i>
-                    </a>
+                    @auth
+                        <div class="section-title mb-25">
+                            <h2>Chuyến đi của bạn</h2>
+                            <p>Xem lại các tour bạn đã đặt và trạng thái xác nhận.</p>
+                        </div>
+                        <a href="{{ route('booking.index') }}" class="theme-btn bgc-secondary style-two mb-50">
+                            <span data-hover="Tour đã đặt">Tour đã đặt</span>
+                            <i class="fal fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @else
+                        <div class="section-title mb-25">
+                            <h2>Tạo tài khoản Vivutravel</h2>
+                            <p>Đặt tour và theo dõi các chuyến đi của bạn.</p>
+                        </div>
+                        <a href="{{ route('register.form') }}" class="theme-btn bgc-secondary style-two mb-50">
+                            <span data-hover="Đăng ký">Đăng ký</span>
+                            <i class="fal fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @endauth
                 </div>
             </div>
         </div>
@@ -61,9 +72,9 @@
                     <div class="footer-widget footer-links">
                         <div class="footer-title"><h5>Điểm đến</h5></div>
                         <ul class="list-style-three">
-                            <li><a href="{{ route('destination') }}">Miền Bắc</a></li>
-                            <li><a href="{{ route('destination') }}">Miền Trung</a></li>
-                            <li><a href="{{ route('destination') }}">Miền Nam</a></li>
+                            <li><a href="{{ route('Tour', ['domain' => 'b']) }}">Miền Bắc</a></li>
+                            <li><a href="{{ route('Tour', ['domain' => 't']) }}">Miền Trung</a></li>
+                            <li><a href="{{ route('Tour', ['domain' => 'n']) }}">Miền Nam</a></li>
                         </ul>
                     </div>
                 </div>

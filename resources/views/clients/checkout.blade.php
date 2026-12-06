@@ -124,10 +124,6 @@
                             <input type="radio" name="paymentMethod" value="office" @checked(old('paymentMethod', 'office') === 'office')>
                             <span>Thanh toán tại văn phòng</span>
                         </label>
-                        <label class="payment-option">
-                            <input type="radio" name="paymentMethod" value="bank" @checked(old('paymentMethod', 'office') === 'bank')>
-                            <span>Chuyển khoản ngân hàng</span>
-                        </label>
                         <p class="payment-note">
                             Bạn sẽ được hướng dẫn thanh toán sau khi đơn được xác nhận.
                         </p>
@@ -178,6 +174,7 @@
                 </aside>
             </div>
         </form>
+
     </div>
 </section>
 @include('clients.block.footer', ['disableAos' => true])

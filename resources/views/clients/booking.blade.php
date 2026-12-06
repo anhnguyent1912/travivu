@@ -19,10 +19,10 @@
         @endif
         @forelse ($bookings as $booking)
             <div class="checkout-box">
-                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
                     <strong>Đơn #{{ $booking->bookingid }}</strong>
 
-                    <span>
+                    <span class="booking-status" data-status="{{ $booking->bookingStatus }}">
                         {{ $statusLabels[$booking->bookingStatus] ?? 'Đang cập nhật' }}
                     </span>
                 </div>
@@ -32,7 +32,7 @@
                 </h2>
 
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-md-8 booking-facts">
                         <p>
                             Ngày đặt:
                             {{ $booking->bookingDate?->format('d/m/Y H:i') ?? 'Chưa cập nhật' }}
@@ -46,14 +46,14 @@
 
                         <p>
                             Tổng tiền:
-                            <strong>
+                            <strong class="booking-total">
                                 {{ number_format($booking->totalPrice, 0, ',', '.') }}
                                 VND
                             </strong>
                         </p>
                     </div>
 
-                    <div class="col-md-4 text-md-end">
+                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
                         <a href="{{ route('booking.success', ['bookingid' => $booking->bookingid]) }}"
                             class="theme-btn style-three">
                             <span data-hover="Xem chi tiết">Xem chi tiết</span>

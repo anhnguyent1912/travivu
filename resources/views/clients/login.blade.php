@@ -88,7 +88,7 @@
                         <div class="invalid-feedback" id="validate_repass"></div>
                         <div class="d-flex align-items-start gap-2 mb-4">
                             <input type="checkbox" name="agree-term" id="agree-term" class="mt-2">
-                            <label for="agree-term">Tôi đồng ý với các <a href="#" class="term-service">điều khoản dịch vụ</a>.</label>
+                            <label for="agree-term">Tôi đồng ý với các điều khoản dịch vụ.</label>
                         </div>
                         <button type="submit" name="signup" id="signup" class="theme-btn w-100">
                             <span data-hover="Đăng ký">Đăng ký</span>

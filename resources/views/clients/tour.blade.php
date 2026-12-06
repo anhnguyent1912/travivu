@@ -92,9 +92,9 @@
                 <div class="widget widget-cta mt-30">
                     <div class="content text-white">
                         <span class="h6">Khám phá Việt Nam</span>
-                        <h3>Địa điểm du lịch tôt nhất</h3>
+                        <h3>Địa điểm du lịch tốt nhất</h3>
                         <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
-                            <span data-hover="Đặt ngay">Đặt ngay</span>
+                            <span data-hover="Xem tour">Xem tour</span>
                             <i class="fal fa-arrow-right"></i>
                         </a>
                     </div>

@@ -90,7 +90,6 @@ class BookingController extends Controller
         ];
         $paymentLabels = [
             'office' => 'Thanh toán tại văn phòng',
-            'bank' => 'Chuyển khoản ngân hàng',
         ];
 
         return view('admin.bookings.show', compact(
