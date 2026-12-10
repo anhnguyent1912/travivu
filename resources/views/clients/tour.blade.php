@@ -66,12 +66,7 @@
                                     value="" @checked(!request()->filled('duration'))>
                                 <label for="duration_all">Tất cả</label>
                             </li>
-                            @foreach ([
-        '1n1d' => '1 ngày 1 đêm',
-        '3n2d' => '3 ngày 2 đêm',
-        '4n3d' => '4 ngày 3 đêm',
-        '5n4d' => '5 ngày 4 đêm',
-    ] as $value => $label)
+                            @foreach ($durations as $value => $label)
                                 <li>
                                     <input class="form-check-input" type="radio" name="duration"
                                         id="duration_{{ $value }}" value="{{ $value }}"

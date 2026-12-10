@@ -20,9 +20,7 @@ use App\Http\Controllers\client\BlogController;
 use App\Http\Controllers\client\LoginGoogleController;
 use App\Http\Controllers\client\SearchController;
 use App\Http\Controllers\InformationController;
-// Route::get('/', function () {
-//     return view('home');
-// });
+
 
 //home
 Route::get(uri: '/', action: [HomeController::class, 'index'])->name('home');

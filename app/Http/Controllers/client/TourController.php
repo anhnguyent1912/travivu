@@ -4,6 +4,7 @@ namespace App\Http\Controllers\client;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Models\client\tour;
 
 class TourController extends Controller
@@ -19,7 +20,7 @@ class TourController extends Controller
         $filters = $request->validate([
             'domain' => ['nullable', 'in:b,t,n'],
             'destination' => ['nullable', 'string', 'max:255'],
-            'duration' => ['nullable', 'in:1n1d,3n2d,4n3d,5n4d'],
+            'duration' => ['nullable', 'string', Rule::in(array_keys(tour::DURATIONS))],
             'min_price' => ['nullable', 'numeric', 'between:100000,10000000'],
             'max_price' => ['nullable', 'numeric', 'between:100000,10000000'],
             'sort' => ['nullable', 'in:default,new,old,high-to-low,low-to-high'],
@@ -47,6 +48,6 @@ class TourController extends Controller
         $tours = $this->tour->filterTour($filters);
         $domain = $this->tour->getDomain(true);
 
-        return view('clients.tour', compact('title', 'tours', 'domain'));
+        return view('clients.tour', compact('title', 'tours', 'domain') + ['durations' => tour::DURATIONS]);
     }
 }

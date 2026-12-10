@@ -74,10 +74,9 @@
                             </div>
                         @endforeach
                         <datalist id="tour-durations">
-                            <option value="1 ngày 1 đêm"></option>
-                            <option value="3 Ngày 2 Đêm"></option>
-                            <option value="4 ngày 3 đêm"></option>
-                            <option value="5 ngày 4 đêm"></option>
+                            @foreach (\App\Models\client\tour::DURATIONS as $duration)
+                                <option value="{{ $duration }}"></option>
+                            @endforeach
                         </datalist>
                         <div class="col-12">
                             <label for="description" class="form-label">Mô tả tour</label>

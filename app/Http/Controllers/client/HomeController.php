@@ -20,7 +20,6 @@ class HomeController extends Controller
         $Tour = $this->homeTour->gethomeTour();
         $destinations = $this->homeTour->getPopularDestinations();
         $searchDestinations = (new TourModel())->getDestinations();
-        // dd(var: $Tour);
         return view( 'clients.home', compact('title', 'Tour', 'destinations', 'searchDestinations'));
     }
 

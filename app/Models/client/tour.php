@@ -12,6 +12,16 @@ class tour extends Model
 {
     use HasFactory;
 
+    public const DURATIONS = [
+        '1n' => '1 ngày',
+        '1n1d' => '1 ngày 1 đêm',
+        '2n1d' => '2 ngày 1 đêm',
+        '3n2d' => '3 ngày 2 đêm',
+        '4n3d' => '4 ngày 3 đêm',
+        '5n4d' => '5 ngày 4 đêm',
+        '6n5d' => '6 ngày 5 đêm',
+    ];
+
     protected $table = 'tbl_tour';
     protected $primaryKey = 'tourid';
     public $timestamps = false;
@@ -28,20 +38,6 @@ class tour extends Model
         'description',
         'display_position'
     ];
-
-    //Lay danh sach tour
-    // public function getAllTour()
-    // {
-    //     $AllTour = DB::table($this->table)
-    //         ->get();
-    //     foreach ($AllTour as $tour) {
-    //         $tour->images = DB::table('tbl_images')
-    //             ->where('tourid', $tour->tourid)
-    //             ->pluck('imageUrl');
-    //     }
-    //     return  $AllTour;
-    // }
-    //Lay chi tiet tour
     public function gettourdetail($id)
     {
         $tourdetail = DB::table($this->table)
@@ -113,17 +109,10 @@ class tour extends Model
 }
 
         // Thời gian.
-        $durations = [
-            '1n1d' => '1 ngày 1 đêm',
-            '3n2d' => '3 Ngày 2 Đêm',
-            '4n3d' => '4 ngày 3 đêm',
-            '5n4d' => '5 ngày 4 đêm',
-        ];
-
         if (!empty($filters['duration'])) {
             $query->where(
                 'tours.time',
-                $durations[$filters['duration']]
+                self::DURATIONS[$filters['duration']]
             );
         }
 

@@ -160,8 +160,8 @@
             <div class="col-xl-4 col-md-6">
                 <div class="cta-item"
                     style="background-image: url({{ asset('clients/assets/images/cta/cta1.jpg') }});">
-                    <span class="category">Khám Phá Vẻ Đẹp Văn Hóa Việt</span>
-                    <h2>Tìm hiểu những giá trị văn hóa độc đáo của các vùng miền Việt Nam.</h2>
+                    <span class="category">Văn hóa</span>
+                    <h2>Khám phá văn hóa Việt Nam qua từng điểm đến</h2>
                     <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
                         <span data-hover="Khám phá">Khám phá</span>
                         <i class="fal fa-arrow-right"></i>
@@ -172,7 +172,7 @@
                 <div class="cta-item"
                     style="background-image: url({{ asset('clients/assets/images/cta/cta2.jpg') }});">
                     <span class="category">Bãi biển</span>
-                    <h2>Bãi trong xanh dạt dào ở Việt Nam</h2>
+                    <h2>Chọn một chuyến đi đến những bãi biển Việt Nam</h2>
                     <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
                         <span data-hover="Khám phá">Khám phá</span>
                         <i class="fal fa-arrow-right"></i>
@@ -183,7 +183,7 @@
                 <div class="cta-item"
                     style="background-image: url({{ asset('clients/assets/images/cta/cta3.jpg') }});">
                     <span class="category">Thác nước</span>
-                    <h2>Thác nước lớn nhất Việt Nam</h2>
+                    <h2>Khám phá những thác nước giữa núi rừng Việt Nam</h2>
                     <a href="{{ route('Tour') }}" class="theme-btn style-two bgc-secondary">
                         <span data-hover="Khám phá">Khám phá</span>
                         <i class="fal fa-arrow-right"></i>

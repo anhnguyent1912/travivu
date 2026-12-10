@@ -159,6 +159,7 @@ class TourController extends Controller
     private function saveTour(Request $request, ?string $tourid = null): TourModel
     {
         $data = $this->validateTour($request);
+        $data['time'] = mb_strtolower(trim($data['time']), 'UTF-8');
 
         $files = $data['tour_images'] ?? [];
         $days = $data['timeline'] ?? [];

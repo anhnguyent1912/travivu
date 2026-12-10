@@ -87,10 +87,9 @@
                                 <ul class="list-style-one check mt-25">
                                     <li><i class="far fa-check"></i> Dịch vụ đón và trả khách</li>
                                     <li><i class="far fa-check"></i> Ăn uống</li>
-                                    <li><i class="far fa-check"></i> Bữa tối trên du thuyền</li>
                                     <li><i class="far fa-check"></i> Tham quan các địa điểm nổi tiếng</li>
                                     <li><i class="far fa-check"></i> Đồ uống trên xe miễn phí</li>
-                                    <li><i class="far fa-check"></i> Phương tiện di chuyển xịn</li>
+                                    <li><i class="far fa-check"></i> Phương tiện di chuyển theo lịch trình</li>
                                 </ul>
                             </div>
                         </div>
@@ -203,55 +202,6 @@
                                     <small class="text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
-
-                            {{-- <hr>
-                            <h6>Thông tin liên hệ</h6>
-                            <div class="form-group">
-                                <label for="booking-contact-name">Họ và tên</label>
-
-                                <input type="text" id="booking-contact-name" name="contactName"
-                                    class="form-control" value="{{ old('contactName', auth()->user()?->fullname) }}"
-                                    maxlength="100" autocomplete="name" required>
-
-                                @error('contactName')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                            </div>
-                            <div class="form-group">
-                                <label for="booking-contact-email">Email</label>
-
-                                <input type="email" id="booking-contact-email" name="contactEmail"
-                                    class="form-control" value="{{ old('contactEmail', auth()->user()?->email) }}"
-                                    maxlength="255" autocomplete="email" required>
-
-                                @error('contactEmail')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                            </div>
-                            <div class="form-group">
-                                <label for="booking-contact-phone">Số điện thoại</label>
-
-                                <input type="tel" id="booking-contact-phone" name="contactPhone"
-                                    class="form-control"
-                                    value="{{ old('contactPhone', auth()->user()?->phoneNumber) }}" maxlength="10"
-                                    inputmode="numeric" autocomplete="tel" required>
-
-                                @error('contactPhone')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                            </div> --}}
-                            {{-- <div class="form-group">
-                                <label for="booking-special-requests">
-                                    Yêu cầu thêm (không bắt buộc)
-                                </label>
-
-                                <textarea id="booking-special-requests" name="specialRequests" class="form-control" rows="3" maxlength="255">{{ old('specialRequests') }}</textarea>
-
-                                @error('specialRequests')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                            </div> --}}
-
                             <p class="d-flex justify-content-between gap-2 border-top pt-3">
                                 Tổng tiền dự kiến
                                 <strong id="tour-estimate" aria-live="polite">—</strong>

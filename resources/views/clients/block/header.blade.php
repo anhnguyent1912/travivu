@@ -127,9 +127,6 @@
                                         @endauth
                                     </ul>
                                 </li>
-                                 {{-- <button class="bg-transparent" type="button" onclick="window.location.href='{{ route('login') }}'">
-                                    <i class='bx bxs-user bx-tada' style="font-size: 36px; color: rgb(245, 243, 243);"></i>
-                                </button> --}}
                             </div>
                         </div>
                     </div>
